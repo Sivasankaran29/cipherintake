@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# Runtime local data (SQLite DB, encrypted blobs, dev attestation key)
+data/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

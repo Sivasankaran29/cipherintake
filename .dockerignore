@@ -1,0 +1,16 @@
+# Keep local data, secrets and build output out of the Docker build context
+node_modules
+.next
+out
+data
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+coverage
+tsconfig.tsbuildinfo
+**/*.log
+**/*.db*
+**/*.pem
+.git

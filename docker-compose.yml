@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cipherintake
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: cipherintake
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cipherintake -d cipherintake"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-cipherintake}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-cipherintake-minio-secret}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD} &&
+      mc mb --ignore-existing local/$${S3_BUCKET} &&
+      mc anonymous set none local/$${S3_BUCKET}
+      "
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:-cipherintake}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:-cipherintake-minio-secret}
+      S3_BUCKET: ${S3_BUCKET:-cipherintake-encrypted-blobs}
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      NODE_ENV: production
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-0}
+      DATABASE_DRIVER: postgres
+      DATABASE_URL: postgres://cipherintake:${POSTGRES_PASSWORD:-changeme}@postgres:5432/cipherintake
+      STORAGE_DRIVER: s3
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_BUCKET: ${S3_BUCKET:-cipherintake-encrypted-blobs}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-cipherintake}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-cipherintake-minio-secret}
+      SESSION_HMAC_SECRET: ${SESSION_HMAC_SECRET:-local-docker-session-hmac-secret-replace-in-prod}
+      PORTAL_SESSION_SECRET: ${PORTAL_SESSION_SECRET:-local-docker-portal-session-secret-replace-in-prod}
+      ATTESTATION_KEY_JSON: ${ATTESTATION_KEY_JSON:-}
+    volumes:
+      - app_data:/app/data
+
+volumes:
+  postgres_data:
+  minio_data:
+  app_data:
