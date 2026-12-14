@@ -240,9 +240,15 @@ export default function ClientPortalPage() {
         method: "POST",
         body: formData,
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data: { receipt?: SignedReceiptEnvelope; error?: unknown } = {};
+      try {
+        data = text ? (JSON.parse(text) as typeof data) : {};
+      } catch {
+        throw new Error(`Upload failed (${res.status}): ${text.slice(0, 140) || "Empty response"}`);
+      }
       if (!res.ok) {
-        throw new Error(apiError(data, "Upload failed."));
+        throw new Error(apiError(data, `Upload failed (${res.status}).`));
       }
 
       if (data.receipt) {
