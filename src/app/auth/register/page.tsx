@@ -27,12 +27,18 @@ export default function RegisterPage() {
         credentials: "include",
         body: JSON.stringify({ firmName, fullName, email, authPassword: password }),
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data: { error?: string | { message?: string } } = {};
+      try {
+        data = text ? (JSON.parse(text) as typeof data) : {};
+      } catch {
+        throw new Error(`Server error (${res.status}): ${text.slice(0, 140) || "Empty response"}`);
+      }
       if (!res.ok) {
         const msg =
           typeof data.error === "string"
             ? data.error
-            : data.error?.message ?? "Registration failed.";
+            : data.error?.message ?? `Registration failed (${res.status}).`;
         throw new Error(msg);
       }
       await refreshSession();

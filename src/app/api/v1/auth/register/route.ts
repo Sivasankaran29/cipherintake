@@ -31,6 +31,7 @@ function buildWorkspaceSlug(firmName: string): string {
 }
 
 export async function POST(req: Request) {
+  try {
   const csrfError = assertSameOrigin(req);
   if (csrfError) {
     return csrfError;
@@ -116,4 +117,12 @@ export async function POST(req: Request) {
   });
 
   return res;
+  } catch (err) {
+    console.error('[auth/register] Unhandled error:', err);
+    return jsonError(
+      500,
+      'INTERNAL_ERROR',
+      err instanceof Error ? err.message : 'Registration failed.',
+    );
+  }
 }
