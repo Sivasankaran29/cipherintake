@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FirmShell } from "@/components/FirmShell";
+import { StorageMeter } from "@/components/StorageMeter";
 import { StatusPill } from "@/components/PqcBadges";
 import { useVault } from "@/lib/client/vault-context";
 import {
@@ -140,8 +141,8 @@ export default function DashboardPage() {
     <FirmShell>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Compliance Intake</h1>
-          <p className="text-xs text-slate-400">
+          <h1 className="text-2xl font-bold text-[#202124]">Compliance Intake</h1>
+          <p className="text-xs text-[#5f6368]">
             Zero-knowledge client document requests. Metadata decrypts only in
             your unlocked browser vault.
           </p>
@@ -149,14 +150,14 @@ export default function DashboardPage() {
         <div className="flex items-center gap-2">
           <Link
             href="/templates"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-xs font-medium text-[#202124] hover:bg-[#f1f3f4]"
           >
-            <FolderKanban className="h-4 w-4 text-slate-400" />
+            <FolderKanban className="h-4 w-4 text-[#5f6368]" />
             Templates
           </Link>
           <Link
             href="/requests/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1a73e8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
           >
             <FilePlus2 className="h-4 w-4" />
             New Request
@@ -164,10 +165,12 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      <div className="mt-5"><StorageMeter /></div>
+
       {vaultState === "LOCKED" && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#feefc3] bg-[#fef7e0] px-4 py-3 text-xs text-[#8a4b00]">
           <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-amber-400" />
+            <Lock className="h-4 w-4 text-[#b06000]" />
             <span>
               Vault is locked. Request titles and client names are redacted
               until you unlock your PQC keys.
@@ -176,7 +179,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setUnlockModalOpen(true)}
-            className="rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-slate-950 hover:bg-amber-400"
+            className="rounded-lg bg-[#f9ab00] px-3 py-1.5 font-semibold text-[#202124] hover:bg-[#e37400]"
           >
             Unlock Vault
           </button>
@@ -184,19 +187,19 @@ export default function DashboardPage() {
       )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="text-xs text-slate-400">Total Requests</div>
-          <div className="mt-1 text-2xl font-bold text-white">{kpis.total}</div>
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="text-xs text-[#5f6368]">Total Requests</div>
+          <div className="mt-1 text-2xl font-bold text-[#202124]">{kpis.total}</div>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="text-xs text-slate-400">In Progress / Review</div>
-          <div className="mt-1 text-2xl font-bold text-cyan-400">
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="text-xs text-[#5f6368]">In Progress / Review</div>
+          <div className="mt-1 text-2xl font-bold text-[#188038]">
             {kpis.active}
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="text-xs text-slate-400">Completed</div>
-          <div className="mt-1 text-2xl font-bold text-emerald-400">
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="text-xs text-[#5f6368]">Completed</div>
+          <div className="mt-1 text-2xl font-bold text-[#1967d2]">
             {kpis.completed}
           </div>
         </div>
@@ -211,8 +214,8 @@ export default function DashboardPage() {
               onClick={() => setFilter(st)}
               className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
                 filter === st
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
+                  ? "bg-[#f1f3f4] text-[#202124]"
+                  : "text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124]"
               }`}
             >
               {st.replace(/_/g, " ")}
@@ -222,16 +225,16 @@ export default function DashboardPage() {
         <button
           type="button"
           onClick={loadRequests}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#dadce0] bg-white px-3 py-1.5 text-xs text-[#3c4043] hover:bg-[#f1f3f4]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Refresh
         </button>
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800 bg-[#0f1624]">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-[#dadce0] bg-white">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-800 bg-slate-900/60 text-slate-400">
+          <thead className="border-b border-[#dadce0] bg-white text-[#5f6368]">
             <tr>
               <th className="px-4 py-3 font-medium">Request / Client</th>
               <th className="px-4 py-3 font-medium">Status</th>
@@ -239,20 +242,20 @@ export default function DashboardPage() {
               <th className="px-4 py-3 font-medium text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/70">
+          <tbody className="divide-y divide-[#e8eaed]">
             {loading ? (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={4} className="px-4 py-8 text-center text-[#5f6368]">
                   Loading encrypted requests...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={4} className="px-4 py-8 text-center text-[#5f6368]">
                   No requests match this filter.{" "}
                   <Link
                     href="/requests/new"
-                    className="text-emerald-400 hover:underline"
+                    className="text-[#1967d2] hover:underline"
                   >
                     Create your first request
                   </Link>
@@ -265,30 +268,30 @@ export default function DashboardPage() {
                 return (
                   <tr
                     key={req.id}
-                    className="transition hover:bg-slate-900/40"
+                    className="transition hover:bg-[#f8f9fa]"
                   >
                     <td className="px-4 py-3.5">
                       {req.status === "PURGED" ? (
-                        <span className="font-mono text-slate-500">
+                        <span className="font-mono text-[#5f6368]">
                           [Cryptographically Purged] ({req.id})
                         </span>
                       ) : meta ? (
                         <div>
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-[#202124]">
                             {meta.requestTitle}
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-[#5f6368]">
                             {meta.clientDisplayName} •{" "}
                             <span className="font-mono">{req.id}</span>
                           </div>
                         </div>
                       ) : (
                         <div>
-                          <div className="flex items-center gap-1.5 text-amber-300/90">
+                          <div className="flex items-center gap-1.5 text-[#b06000]">
                             <Lock className="h-3 w-3" />
                             <span>[Encrypted — Unlock Vault to Decrypt]</span>
                           </div>
-                          <div className="font-mono text-[11px] text-slate-500">
+                          <div className="font-mono text-[11px] text-[#5f6368]">
                             {req.id}
                           </div>
                         </div>
@@ -297,15 +300,15 @@ export default function DashboardPage() {
                     <td className="px-4 py-3.5">
                       <StatusPill status={req.status} />
                     </td>
-                    <td className="px-4 py-3.5 text-slate-400">
+                    <td className="px-4 py-3.5 text-[#5f6368]">
                       {new Date(req.expiresAt).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3.5 text-right">
                       <Link
                         href={`/requests/${req.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#dadce0] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:bg-[#f1f3f4]"
                       >
-                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#1967d2]" />
                         Inspect
                       </Link>
                     </td>

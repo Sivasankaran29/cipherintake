@@ -87,10 +87,10 @@ export default function SecurityPage() {
     <FirmShell>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-[#202124]">
             Security Telemetry & Cyberattack Defense Lab
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#5f6368]">
             Inspect live PQC algorithm coverage, verify the hash-chained audit
             log, and run non-destructive zero-knowledge proofs.
           </p>
@@ -98,34 +98,34 @@ export default function SecurityPage() {
         <a
           href="/api/v1/security/cbom"
           download="cipherintake-cbom-1.6.json"
-          className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#d2e3fc] bg-[#e8f0fe] px-4 py-2 text-xs font-semibold text-[#1967d2] transition hover:bg-[#d2e3fc]"
         >
           Export CycloneDX 1.6 CBOM
         </a>
       </div>
 
       {posture && (
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
+        <div className="mt-6 rounded-2xl border border-[#dadce0] bg-white p-5">
           <div className="flex items-baseline gap-3">
-            <span className="text-4xl font-bold text-white">{posture.score}</span>
-            <span className="text-lg font-semibold text-emerald-300">
+            <span className="text-4xl font-bold text-[#202124]">{posture.score}</span>
+            <span className="text-lg font-semibold text-[#1967d2]">
               Grade {posture.grade}
             </span>
-            <span className="text-xs text-slate-400">Workspace security posture</span>
+            <span className="text-xs text-[#5f6368]">Workspace security posture</span>
           </div>
           <ul className="mt-3 space-y-1 text-xs">
             {posture.findings.length === 0 && (
-              <li className="text-emerald-300">No issues found.</li>
+              <li className="text-[#1967d2]">No issues found.</li>
             )}
             {posture.findings.map((f) => (
               <li
                 key={f.id}
                 className={
                   f.severity === "critical"
-                    ? "text-rose-300"
+                    ? "text-[#c5221f]"
                     : f.severity === "warning"
-                      ? "text-amber-300"
-                      : "text-slate-400"
+                      ? "text-[#b06000]"
+                      : "text-[#5f6368]"
                 }
               >
                 [{f.severity}] {f.message}
@@ -136,53 +136,53 @@ export default function SecurityPage() {
       )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Activity className="h-4 w-4 text-emerald-400" />
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="flex items-center gap-2 text-xs text-[#5f6368]">
+            <Activity className="h-4 w-4 text-[#1967d2]" />
             Hybrid PQC Suite
           </div>
-          <div className="mt-2 font-mono text-xs text-emerald-300">
+          <div className="mt-2 font-mono text-xs text-[#1967d2]">
             ML-KEM-768 + X25519
             <br />
             ML-DSA-65 + Ed25519
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <CheckCircle2 className="h-4 w-4 text-cyan-400" />
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="flex items-center gap-2 text-xs text-[#5f6368]">
+            <CheckCircle2 className="h-4 w-4 text-[#188038]" />
             HNDL Protection Coverage
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">
+          <div className="mt-2 text-2xl font-bold text-[#202124]">
             {telemetry ? "100%" : "—"}
           </div>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <ShieldAlert className="h-4 w-4 text-amber-400" />
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <div className="flex items-center gap-2 text-xs text-[#5f6368]">
+            <ShieldAlert className="h-4 w-4 text-[#b06000]" />
             Audit Log Entries
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">
+          <div className="mt-2 text-2xl font-bold text-[#202124]">
             {auditLogs.length}
           </div>
         </div>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-6">
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-[#202124]">
               Hash-Chained Audit Log
             </h2>
             <button
               type="button"
               onClick={handleVerifyChain}
-              className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="rounded-lg bg-[#1a73e8] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
             >
               Verify Hash Chain
             </button>
           </div>
           {chainStatus && (
-            <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 font-mono text-xs text-emerald-300">
+            <div className="mt-3 rounded-lg border border-[#d2e3fc] bg-[#e8f0fe] px-3 py-2 font-mono text-xs text-[#1967d2]">
               {chainStatus}
             </div>
           )}
@@ -190,15 +190,15 @@ export default function SecurityPage() {
             {auditLogs.map((entry) => (
               <div
                 key={entry.sequence}
-                className="rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px]"
+                className="rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px]"
               >
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-[#3c4043]">
                   <span>
                     #{entry.sequence} • {entry.eventType}
                   </span>
-                  <span className="text-slate-500">{entry.actorType}</span>
+                  <span className="text-[#5f6368]">{entry.actorType}</span>
                 </div>
-                <div className="mt-1 truncate text-slate-500">
+                <div className="mt-1 truncate text-[#5f6368]">
                   hash: {entry.entryHash}
                 </div>
               </div>
@@ -206,37 +206,37 @@ export default function SecurityPage() {
           </div>
         </div>
 
-        <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#0f1624] p-6">
-          <h2 className="text-sm font-semibold text-white">
+        <div className="space-y-4 rounded-2xl border border-[#dadce0] bg-white p-6">
+          <h2 className="text-sm font-semibold text-[#202124]">
             Non-Destructive Defense Lab
           </h2>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={handleBreachView}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-2 text-xs text-[#202124] hover:bg-[#f1f3f4]"
             >
-              <Database className="h-3.5 w-3.5 text-cyan-400" />
+              <Database className="h-3.5 w-3.5 text-[#188038]" />
               Inspect Raw DB Envelope
             </button>
             <button
               type="button"
               onClick={handleBruteForceLab}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-200 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-2 text-xs text-[#202124] hover:bg-[#f1f3f4]"
             >
-              <Terminal className="h-3.5 w-3.5 text-amber-400" />
+              <Terminal className="h-3.5 w-3.5 text-[#b06000]" />
               Test Brute-Force Lockout
             </button>
           </div>
 
           {breachView && (
-            <pre className="max-h-48 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-cyan-300">
+            <pre className="max-h-48 overflow-auto rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#188038]">
               {JSON.stringify(breachView, null, 2)}
             </pre>
           )}
 
           {rateLimitTest && (
-            <pre className="max-h-48 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-amber-300">
+            <pre className="max-h-48 overflow-auto rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#b06000]">
               {rateLimitTest}
             </pre>
           )}

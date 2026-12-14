@@ -294,7 +294,7 @@ export default function ClientPortalPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#090d16] text-xs text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#f8f9fa] text-xs text-[#5f6368]">
         Resolving zero-knowledge portal...
       </div>
     );
@@ -302,8 +302,8 @@ export default function ClientPortalPage() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#090d16] px-4">
-        <div className="max-w-md rounded-2xl border border-rose-500/30 bg-[#0f1624] p-6 text-center text-sm text-rose-300">
+      <div className="flex min-h-screen items-center justify-center bg-[#f8f9fa] px-4">
+        <div className="max-w-md rounded-2xl border border-[#fad2cf] bg-white p-6 text-center text-sm text-[#c5221f]">
           {error}
         </div>
       </div>
@@ -312,16 +312,16 @@ export default function ClientPortalPage() {
 
   if (portal?.passcodeRequired && !meta) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#090d16] px-4">
+      <div className="flex min-h-screen items-center justify-center bg-[#f8f9fa] px-4">
         <form
           onSubmit={handlePasscodeSubmit}
-          className="w-full max-w-sm rounded-2xl border border-slate-800 bg-[#0f1624] p-6 shadow-2xl"
+          className="w-full max-w-sm rounded-2xl border border-[#dadce0] bg-white p-6 shadow-2xl"
         >
-          <div className="flex items-center gap-2 text-base font-semibold text-white">
-            <Lock className="h-5 w-5 text-amber-400" />
+          <div className="flex items-center gap-2 text-base font-semibold text-[#202124]">
+            <Lock className="h-5 w-5 text-[#b06000]" />
             Passcode Required
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[#5f6368]">
             Enter the passcode provided by your firm to unlock this portal.
           </p>
           <input
@@ -330,14 +330,14 @@ export default function ClientPortalPage() {
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
             placeholder="Enter passcode"
-            className="mt-4 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white"
+            className="mt-4 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124]"
           />
           {passcodeError && (
-            <div className="mt-2 text-xs text-rose-400">{passcodeError}</div>
+            <div className="mt-2 text-xs text-[#d93025]">{passcodeError}</div>
           )}
           <button
             type="submit"
-            className="mt-4 w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
+            className="mt-4 w-full rounded-xl bg-[#1a73e8] py-2.5 text-sm font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
           >
             Unlock Portal
           </button>
@@ -350,31 +350,31 @@ export default function ClientPortalPage() {
     portal?.status === "COMPLETED" || portal?.status === "ARCHIVED";
 
   return (
-    <div className="min-h-screen bg-[#090d16] px-4 py-8 text-slate-100">
+    <div className="min-h-screen bg-[#f8f9fa] px-4 py-8 text-[#202124]">
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-lg font-bold text-white">
-            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+          <div className="flex items-center gap-2 text-lg font-bold text-[#202124]">
+            <ShieldCheck className="h-5 w-5 text-[#1967d2]" />
             CipherIntake Client Portal
           </div>
           <PqcShieldBadge />
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-6">
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-6">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="text-xl font-bold text-white">
+            <h1 className="text-xl font-bold text-[#202124]">
               {meta?.requestTitle ?? "Document Request"}
             </h1>
             {portal && <StatusPill status={portal.status} />}
           </div>
           {meta?.clientDisplayName && (
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#5f6368]">
               Prepared for{" "}
-              <span className="text-slate-200">{meta.clientDisplayName}</span>
+              <span className="text-[#202124]">{meta.clientDisplayName}</span>
             </p>
           )}
           {meta?.welcomeNote && (
-            <p className="mt-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3 text-xs text-slate-300">
+            <p className="mt-3 rounded-xl border border-[#dadce0] bg-white p-3 text-xs text-[#3c4043]">
               {meta.welcomeNote}
             </p>
           )}
@@ -391,34 +391,34 @@ export default function ClientPortalPage() {
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5"
+                className="rounded-2xl border border-[#dadce0] bg-white p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold text-white">
+                  <h2 className="text-sm font-semibold text-[#202124]">
                     {itemMeta?.label ?? item.id}
                   </h2>
                   <StatusPill status={item.status} />
                 </div>
                 {itemMeta?.instructions && (
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="mt-1 text-xs text-[#5f6368]">
                     {itemMeta.instructions}
                   </p>
                 )}
-                <div className="mt-2 font-mono text-[11px] text-slate-500">
+                <div className="mt-2 font-mono text-[11px] text-[#5f6368]">
                   Accepted: {item.acceptedFormats.join(", ")} • Max{" "}
                   {item.maxFileSizeMb} MB
                 </div>
 
                 {reviewNotes[item.id] && item.status !== "APPROVED" && (
-                  <div className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                  <div className="mt-3 rounded-xl border border-[#feefc3] bg-[#fef7e0] p-3 text-xs text-[#8a4b00]">
                     Your firm asked for changes: {reviewNotes[item.id]}
                   </div>
                 )}
 
                 {!readOnly && item.status !== "APPROVED" && (
                   <div className="mt-4">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800">
-                      <UploadCloud className="h-4 w-4 text-emerald-400" />
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#dadce0] bg-white px-4 py-2 text-xs font-medium text-[#202124] hover:bg-[#f1f3f4]">
+                      <UploadCloud className="h-4 w-4 text-[#1967d2]" />
                       <span>Select & Encrypt File</span>
                       <input
                         type="file"
@@ -438,7 +438,7 @@ export default function ClientPortalPage() {
                 )}
 
                 {errs.length > 0 && (
-                  <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+                  <div className="mt-3 rounded-xl border border-[#fad2cf] bg-[#fce8e6] p-3 text-xs text-[#c5221f]">
                     {errs.map((er, i) => (
                       <div key={i}>• {er}</div>
                     ))}
@@ -446,15 +446,15 @@ export default function ClientPortalPage() {
                 )}
 
                 {receipt && (
-                  <div className="mt-4 flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+                  <div className="mt-4 flex items-center justify-between rounded-xl border border-[#d2e3fc] bg-[#e8f0fe] px-4 py-3 text-xs text-[#174ea6]">
                     <span className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                      <CheckCircle2 className="h-4 w-4 text-[#1967d2]" />
                       PQC Receipt Signed ({receipt.receiptId})
                     </span>
                     <button
                       type="button"
                       onClick={() => downloadReceipt(receipt)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#1a73e8] px-3 py-1.5 font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download .cipherintake-receipt.json
@@ -466,7 +466,7 @@ export default function ClientPortalPage() {
           })}
         </div>
 
-        <footer className="border-t border-slate-800/80 pt-4 text-center text-[11px] text-slate-500">
+        <footer className="border-t border-[#dadce0] pt-4 text-center text-[11px] text-[#5f6368]">
           Your files are encrypted inside your browser before transmission.
           CipherIntake servers cannot read your documents.
         </footer>

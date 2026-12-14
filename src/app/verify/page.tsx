@@ -81,19 +81,19 @@ export default function VerifyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090d16] px-4 py-10 text-slate-100">
+    <div className="min-h-screen bg-[#f8f9fa] px-4 py-10 text-[#202124]">
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-lg font-bold text-white"
+            className="inline-flex items-center gap-2 text-lg font-bold text-[#202124]"
           >
-            <ShieldCheck className="h-5 w-5 text-emerald-400" />
+            <ShieldCheck className="h-5 w-5 text-[#1967d2]" />
             CipherIntake Receipt Verifier
           </Link>
           <Link
             href="/dashboard"
-            className="text-xs text-slate-400 hover:text-white"
+            className="text-xs text-[#5f6368] hover:text-[#202124]"
           >
             Firm Dashboard →
           </Link>
@@ -102,13 +102,13 @@ export default function VerifyPage() {
         <div className="grid gap-6 md:grid-cols-2">
           <form
             onSubmit={handleVerifyOffline}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-[#0f1624] p-6"
+            className="space-y-4 rounded-2xl border border-[#dadce0] bg-white p-6"
           >
-            <div className="flex items-center gap-2 text-base font-semibold text-white">
-              <FileCheck2 className="h-5 w-5 text-emerald-400" />
+            <div className="flex items-center gap-2 text-base font-semibold text-[#202124]">
+              <FileCheck2 className="h-5 w-5 text-[#1967d2]" />
               Offline PQC Receipt Verification
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5f6368]">
               Verifies ML-DSA-65 + Ed25519 signatures and optional local file
               commitment entirely in your browser.
             </p>
@@ -118,21 +118,21 @@ export default function VerifyPage() {
               value={receiptJson}
               onChange={(e) => setReceiptJson(e.target.value)}
               placeholder="Paste .cipherintake-receipt.json contents here..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-[11px] text-slate-200"
+              className="w-full rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#202124]"
             />
             <div>
-              <label className="block text-xs text-slate-400">
+              <label className="block text-xs text-[#5f6368]">
                 Optional: Select Original File (Zero-Upload Commitment Match)
               </label>
               <input
                 type="file"
                 onChange={(e) => setLocalFile(e.target.files?.[0] ?? null)}
-                className="mt-1.5 block w-full text-xs text-slate-400"
+                className="mt-1.5 block w-full text-xs text-[#5f6368]"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-emerald-600 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="w-full rounded-xl bg-[#1a73e8] py-2.5 text-xs font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
             >
               Verify Signatures Offline
             </button>
@@ -140,13 +140,13 @@ export default function VerifyPage() {
 
           <form
             onSubmit={handleVerifyOnline}
-            className="space-y-4 rounded-2xl border border-slate-800 bg-[#0f1624] p-6"
+            className="space-y-4 rounded-2xl border border-[#dadce0] bg-white p-6"
           >
-            <div className="flex items-center gap-2 text-base font-semibold text-white">
-              <Search className="h-5 w-5 text-cyan-400" />
+            <div className="flex items-center gap-2 text-base font-semibold text-[#202124]">
+              <Search className="h-5 w-5 text-[#188038]" />
               Online Transparency Anchor Lookup
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5f6368]">
               Check if a Receipt ID is anchored in the server&apos;s
               hash-chained audit log.
             </p>
@@ -156,11 +156,11 @@ export default function VerifyPage() {
               value={receiptIdInput}
               onChange={(e) => setReceiptIdInput(e.target.value)}
               placeholder="rcpt_01J..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 font-mono text-xs text-white"
+              className="w-full rounded-xl border border-[#dadce0] bg-[#f8f9fa] px-3.5 py-2.5 font-mono text-xs text-[#202124]"
             />
             <button
               type="submit"
-              className="w-full rounded-xl border border-cyan-500/40 bg-cyan-500/15 py-2.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25"
+              className="w-full rounded-xl border border-[#ceead6] bg-[#e6f4ea] py-2.5 text-xs font-semibold text-[#188038] hover:bg-[#ceead6]"
             >
               Check Server Anchor
             </button>
@@ -168,13 +168,13 @@ export default function VerifyPage() {
             {onlineResult && typeof onlineResult.receiptId === "string" && (
               <Link
                 href={`/verify/${onlineResult.receiptId}`}
-                className="inline-flex text-xs font-medium text-emerald-300 underline"
+                className="inline-flex text-xs font-medium text-[#1967d2] underline"
               >
                 Open printable certificate (Save as PDF)
               </Link>
             )}
             {onlineResult && (
-              <pre className="max-h-60 overflow-auto rounded-xl border border-slate-800 bg-slate-950 p-3 font-mono text-[11px] text-emerald-300">
+              <pre className="max-h-60 overflow-auto rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#1967d2]">
                 {JSON.stringify(onlineResult, null, 2)}
               </pre>
             )}
@@ -182,56 +182,56 @@ export default function VerifyPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-300">
+          <div className="rounded-xl border border-[#fad2cf] bg-[#fce8e6] p-4 text-xs text-[#c5221f]">
             {error}
           </div>
         )}
 
         {offlineResult && (
-          <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-6">
+          <div className="rounded-2xl border border-[#dadce0] bg-white p-6">
             <div className="flex items-center gap-2 text-base font-bold">
               {offlineResult.valid ? (
                 <>
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400" />
-                  <span className="text-emerald-300">
+                  <CheckCircle2 className="h-5 w-5 text-[#1967d2]" />
+                  <span className="text-[#1967d2]">
                     Cryptographic Verification PASSED
                   </span>
                 </>
               ) : (
                 <>
-                  <XCircle className="h-5 w-5 text-rose-400" />
-                  <span className="text-rose-300">
+                  <XCircle className="h-5 w-5 text-[#d93025]" />
+                  <span className="text-[#c5221f]">
                     Cryptographic Verification FAILED
                   </span>
                 </>
               )}
             </div>
             <div className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+              <div className="rounded-xl border border-[#dadce0] bg-white p-3">
                 Witness ML-DSA-65:{" "}
                 <strong
                   className={
                     offlineResult.witnessMlDsa65
-                      ? "text-emerald-400"
-                      : "text-rose-400"
+                      ? "text-[#1967d2]"
+                      : "text-[#d93025]"
                   }
                 >
                   {offlineResult.witnessMlDsa65 ? "PASS" : "FAIL"}
                 </strong>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+              <div className="rounded-xl border border-[#dadce0] bg-white p-3">
                 Witness Ed25519:{" "}
                 <strong
                   className={
                     offlineResult.witnessEd25519
-                      ? "text-emerald-400"
-                      : "text-rose-400"
+                      ? "text-[#1967d2]"
+                      : "text-[#d93025]"
                   }
                 >
                   {offlineResult.witnessEd25519 ? "PASS" : "FAIL"}
                 </strong>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+              <div className="rounded-xl border border-[#dadce0] bg-white p-3">
                 Firm Countersignature:{" "}
                 <strong>
                   {offlineResult.firmCountersig === null
@@ -241,7 +241,7 @@ export default function VerifyPage() {
                       : "FAIL"}
                 </strong>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+              <div className="rounded-xl border border-[#dadce0] bg-white p-3">
                 Local File Commitment:{" "}
                 <strong>
                   {offlineResult.fileCommitmentMatch === null

@@ -158,16 +158,16 @@ export default function VaultSetupPage() {
 
   return (
     <FirmShell>
-      <div className="mx-auto max-w-2xl rounded-2xl border border-slate-800 bg-[#0f1624] p-8">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-[#dadce0] bg-white p-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e8f0fe] text-[#1967d2]">
             <KeyRound className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">
+            <h1 className="text-xl font-bold text-[#202124]">
               Initialize Post-Quantum Vault
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#5f6368]">
               Generates ML-KEM-768 + X25519 & ML-DSA-65 + Ed25519 keys locally
               in your browser.
             </p>
@@ -177,7 +177,7 @@ export default function VaultSetupPage() {
         {step === "INPUT" && (
           <form onSubmit={handleGenerate} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-[#3c4043]">
                 Master Vault Passphrase (min 12 chars)
               </label>
               <input
@@ -187,11 +187,11 @@ export default function VaultSetupPage() {
                 value={passphrase}
                 onChange={(e) => setPassphrase(e.target.value)}
                 placeholder="High-entropy passphrase (never sent to server)"
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-[#80868b] focus:border-[#1a73e8] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-[#3c4043]">
                 Confirm Vault Passphrase
               </label>
               <input
@@ -200,12 +200,12 @@ export default function VaultSetupPage() {
                 minLength={12}
                 value={confirmPassphrase}
                 onChange={(e) => setConfirmPassphrase(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] focus:border-[#1a73e8] focus:outline-none"
               />
             </div>
 
             {error && (
-              <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+              <div className="rounded-lg border border-[#fad2cf] bg-[#fce8e6] px-3 py-2 text-xs text-[#c5221f]">
                 {error}
               </div>
             )}
@@ -213,7 +213,7 @@ export default function VaultSetupPage() {
             <button
               type="submit"
               disabled={generating}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a73e8] py-2.5 text-sm font-semibold text-white transition hover:bg-[#1765cc] hover:shadow-md disabled:opacity-50"
             >
               <ShieldCheck className="h-4 w-4" />
               {generating
@@ -225,16 +225,16 @@ export default function VaultSetupPage() {
 
         {step === "RECOVERY" && (
           <form onSubmit={handleFinalize} className="mt-6 space-y-5">
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+            <div className="rounded-xl border border-[#feefc3] bg-[#fef7e0] p-4 text-xs text-[#8a4b00]">
               <strong>Mandatory 24-Word BIP-39 Recovery Kit:</strong> Download
               and store this offline. If you forget your Vault Passphrase,
               CipherIntake cannot recover your keys.
             </div>
 
-            <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-slate-950 p-4 font-mono text-xs sm:grid-cols-4">
+            <div className="grid grid-cols-3 gap-2 rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-4 font-mono text-xs sm:grid-cols-4">
               {words.map((word, i) => (
-                <div key={`${word}-${i}`} className="text-slate-200">
-                  <span className="mr-1.5 text-slate-500">{i + 1}.</span>
+                <div key={`${word}-${i}`} className="text-[#202124]">
+                  <span className="mr-1.5 text-[#5f6368]">{i + 1}.</span>
                   {word}
                 </div>
               ))}
@@ -243,9 +243,9 @@ export default function VaultSetupPage() {
             <button
               type="button"
               onClick={handleDownloadKit}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#dadce0] bg-white px-4 py-2 text-xs font-medium text-[#202124] hover:bg-[#f1f3f4]"
             >
-              <Download className="h-4 w-4 text-emerald-400" />
+              <Download className="h-4 w-4 text-[#1967d2]" />
               {downloaded
                 ? "Recovery Kit Downloaded"
                 : "Download Recovery Kit (.txt)"}
@@ -253,7 +253,7 @@ export default function VaultSetupPage() {
 
             <div className="grid gap-3 pt-2 sm:grid-cols-3">
               <div>
-                <label className="block text-[11px] text-slate-400">
+                <label className="block text-[11px] text-[#5f6368]">
                   Confirm Word #3
                 </label>
                 <input
@@ -261,11 +261,11 @@ export default function VaultSetupPage() {
                   required
                   value={w3}
                   onChange={(e) => setW3(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white"
+                  className="mt-1 w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#202124]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-400">
+                <label className="block text-[11px] text-[#5f6368]">
                   Confirm Word #12
                 </label>
                 <input
@@ -273,11 +273,11 @@ export default function VaultSetupPage() {
                   required
                   value={w12}
                   onChange={(e) => setW12(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white"
+                  className="mt-1 w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#202124]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-400">
+                <label className="block text-[11px] text-[#5f6368]">
                   Confirm Word #21
                 </label>
                 <input
@@ -285,13 +285,13 @@ export default function VaultSetupPage() {
                   required
                   value={w21}
                   onChange={(e) => setW21(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white"
+                  className="mt-1 w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#202124]"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+              <div className="rounded-lg border border-[#fad2cf] bg-[#fce8e6] px-3 py-2 text-xs text-[#c5221f]">
                 {error}
               </div>
             )}
@@ -299,7 +299,7 @@ export default function VaultSetupPage() {
             <button
               type="submit"
               disabled={generating || !downloaded}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a73e8] py-2.5 text-sm font-semibold text-white transition hover:bg-[#1765cc] hover:shadow-md disabled:opacity-50"
             >
               <CheckCircle2 className="h-4 w-4" />
               {generating

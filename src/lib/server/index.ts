@@ -11,3 +11,4 @@ export * from './posture';
 export * from './posture-service';
 export * from './posture-alert';
 export * from './posture-sweep';
+export * from './billing-config';

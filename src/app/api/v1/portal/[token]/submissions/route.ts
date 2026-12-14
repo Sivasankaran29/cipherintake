@@ -10,6 +10,7 @@ import {
   type SignedReceiptEnvelope,
 } from '@/lib/crypto';
 import {
+  billingRepo,
   getDb,
   prefixedUlid,
   receiptsRepo,
@@ -173,6 +174,15 @@ export async function POST(
       400,
       'FILE_TOO_LARGE',
       `Encrypted blob exceeds maximum allowed size for this item (${item.maxFileSizeMb} MB).`,
+    );
+  }
+
+  const quota = await billingRepo.getWorkspaceQuota(db, workspace.id);
+  if (quota.usedBytes + encryptedBlob.size > quota.limitBytes) {
+    return jsonError(
+      402,
+      'STORAGE_QUOTA_EXCEEDED',
+      'This firm has run out of storage space, so your file could not be uploaded. Please let them know. Nothing was lost on your side.',
     );
   }
 

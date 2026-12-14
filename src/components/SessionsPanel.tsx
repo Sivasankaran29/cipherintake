@@ -41,33 +41,33 @@ export function SessionsPanel() {
   };
 
   return (
-    <div className="mt-6 rounded-2xl border border-slate-800 bg-[#0f1624] p-6">
+    <div className="mt-6 rounded-2xl border border-[#dadce0] bg-white p-6">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
-          <MonitorSmartphone className="h-4 w-4 text-emerald-400" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
+          <MonitorSmartphone className="h-4 w-4 text-[#1967d2]" />
           Active sign-ins
         </div>
         {sessions.length > 1 && (
           <button type="button" onClick={revokeOthers}
-            className="rounded-lg border border-rose-500/40 px-3 py-1.5 text-xs text-rose-300 hover:bg-rose-500/10">
+            className="rounded-lg border border-[#f6aea9] px-3 py-1.5 text-xs text-[#c5221f] hover:bg-[#fce8e6]">
             Sign out all other devices
           </button>
         )}
       </div>
-      <ul className="mt-4 divide-y divide-slate-800 text-xs text-slate-300">
+      <ul className="mt-4 divide-y divide-[#e8eaed] text-xs text-[#3c4043]">
         {sessions.map((s) => (
           <li key={s.id} className="flex items-center justify-between py-2.5">
             <div>
-              <div className="font-medium text-slate-100">
-                {describeAgent(s.userAgent)} {s.current && <span className="ml-1 text-emerald-300">(this device)</span>}
+              <div className="font-medium text-[#202124]">
+                {describeAgent(s.userAgent)} {s.current && <span className="ml-1 text-[#1967d2]">(this device)</span>}
               </div>
-              <div className="text-slate-500">
+              <div className="text-[#5f6368]">
                 {s.ipAddress ?? "unknown IP"} · signed in {new Date(s.createdAt).toLocaleString()}
               </div>
             </div>
             {!s.current && (
               <button type="button" onClick={() => revoke(s.id)}
-                className="rounded-lg border border-slate-700 px-3 py-1 hover:bg-slate-800">
+                className="rounded-lg border border-[#dadce0] px-3 py-1 hover:bg-[#f1f3f4]">
                 Sign out
               </button>
             )}

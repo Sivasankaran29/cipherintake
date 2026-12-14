@@ -1,25 +1,37 @@
 @import "tailwindcss";
 
+/* Google-inspired (Material 3) design tokens */
 :root {
-  --bg-canvas: #090d16;
-  --bg-surface: #0f1624;
-  --bg-elevated: #151e30;
-  --border-subtle: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --accent-emerald: #10b981;
-  --accent-cyan: #06b6d4;
-  --accent-amber: #f59e0b;
+  --g-blue: #1a73e8;
+  --g-blue-hover: #1765cc;
+  --g-blue-container: #e8f0fe;
+  --g-red: #d93025;
+  --g-yellow: #f9ab00;
+  --g-green: #188038;
+  --g-bg: #f8f9fa;
+  --g-surface: #ffffff;
+  --g-border: #dadce0;
+  --g-text: #202124;
+  --g-text-secondary: #5f6368;
 }
 
 html,
 body {
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--g-bg);
+  color: var(--g-text);
+  font-family: var(--font-roboto), "Google Sans", Roboto, "Segoe UI", Arial,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-roboto), "Google Sans", Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
 }
 
 code,
@@ -29,10 +41,41 @@ pre,
     "Liberation Mono", "Courier New", monospace;
 }
 
+/* Material elevation + pill buttons + focus ring */
+button,
+a[class*="bg-[#1a73e8]"] {
+  transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.bg-white,
+[class*="bg-white"] {
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.12);
+}
+a[class*="bg-[#1a73e8]"],
+button[class*="bg-[#1a73e8]"] {
+  border-radius: 9999px !important;
+}
+input,
+select,
+textarea {
+  color: var(--g-text);
+  background-color: #fff;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--g-blue) !important;
+  box-shadow: 0 0 0 1px var(--g-blue);
+}
+:focus-visible {
+  outline: 2px solid var(--g-blue);
+  outline-offset: 2px;
+}
+
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #202124 !important;
   }
   .no-print {
     display: none !important;

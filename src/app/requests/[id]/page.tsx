@@ -358,7 +358,7 @@ export default function RequestDetailPage() {
   if (loading) {
     return (
       <FirmShell>
-        <div className="text-xs text-slate-400">Loading request...</div>
+        <div className="text-xs text-[#5f6368]">Loading request...</div>
       </FirmShell>
     );
   }
@@ -366,7 +366,7 @@ export default function RequestDetailPage() {
   if (!detail) {
     return (
       <FirmShell>
-        <div className="text-sm text-rose-400">Request not found.</div>
+        <div className="text-sm text-[#d93025]">Request not found.</div>
       </FirmShell>
     );
   }
@@ -376,12 +376,12 @@ export default function RequestDetailPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-2xl font-bold text-[#202124]">
               {meta ? meta.requestTitle : "[Encrypted Request]"}
             </h1>
             <StatusPill status={detail.status} />
           </div>
-          <p className="mt-1 font-mono text-xs text-slate-400">
+          <p className="mt-1 font-mono text-xs text-[#5f6368]">
             {detail.id} •{" "}
             {meta ? `Client: ${meta.clientDisplayName}` : "Unlock Vault to view PII"}
           </p>
@@ -396,31 +396,31 @@ export default function RequestDetailPage() {
                 "Reminder recorded. Email delivery is not connected yet."
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-xs text-[#202124] hover:bg-[#f1f3f4]"
           >
-            <Send className="h-3.5 w-3.5 text-cyan-400" />
+            <Send className="h-3.5 w-3.5 text-[#188038]" />
             Send Reminder
           </button>
           <button
             type="button"
             onClick={handleRotateLink}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-xs text-[#202124] hover:bg-[#f1f3f4]"
           >
-            <RotateCcw className="h-3.5 w-3.5 text-amber-400" />
+            <RotateCcw className="h-3.5 w-3.5 text-[#b06000]" />
             Rotate Link
           </button>
           <button
             type="button"
             onClick={() => handleAction("archive", "Request archived.")}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#dadce0] bg-white px-3 py-1.5 text-xs text-[#202124] hover:bg-[#f1f3f4]"
           >
-            <Archive className="h-3.5 w-3.5 text-slate-400" />
+            <Archive className="h-3.5 w-3.5 text-[#5f6368]" />
             Archive
           </button>
           <button
             type="button"
             onClick={() => handleAction("complete", "Request completed.")}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-300 hover:bg-emerald-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#aecbfa] bg-[#e8f0fe] px-3 py-1.5 text-xs text-[#1967d2] hover:bg-[#d2e3fc]"
           >
             <CheckCircle2 className="h-3.5 w-3.5" />
             Complete
@@ -428,7 +428,7 @@ export default function RequestDetailPage() {
           <button
             type="button"
             onClick={handlePurge}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs text-rose-300 hover:bg-rose-500/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#f6aea9] bg-[#fce8e6] px-3 py-1.5 text-xs text-[#c5221f] hover:bg-[#fad2cf]"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Secure Purge
@@ -437,16 +437,16 @@ export default function RequestDetailPage() {
       </div>
 
       {vaultState !== "UNLOCKED" && (
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-[#feefc3] bg-[#fef7e0] px-4 py-3 text-xs text-[#8a4b00]">
           <span className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-amber-400" />
+            <Lock className="h-4 w-4 text-[#b06000]" />
             Vault is locked. Unlock to decrypt filenames, client details, and
             uploaded files.
           </span>
           <button
             type="button"
             onClick={() => setUnlockModalOpen(true)}
-            className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950"
+            className="rounded-lg bg-[#f9ab00] px-3 py-1 font-semibold text-[#202124]"
           >
             Unlock Vault
           </button>
@@ -454,7 +454,7 @@ export default function RequestDetailPage() {
       )}
 
       {actionMsg && (
-        <div className="mt-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-xs text-cyan-200">
+        <div className="mt-4 rounded-xl border border-[#ceead6] bg-[#e6f4ea] px-4 py-2.5 text-xs text-[#137333]">
           {actionMsg}
         </div>
       )}
@@ -465,13 +465,13 @@ export default function RequestDetailPage() {
           readOnly
           aria-label="New client portal link"
           value={newLink}
-          className="mt-3 w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-xs text-emerald-300"
+          className="mt-3 w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#1967d2]"
         />
       )}
 
       <div className="mt-6 space-y-4">
-        <div className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5">
-          <label className="block text-xs font-medium text-slate-300">
+        <div className="rounded-2xl border border-[#dadce0] bg-white p-5">
+          <label className="block text-xs font-medium text-[#3c4043]">
             Encrypted Review Note (Required for Reject / Revision Request)
           </label>
           <input
@@ -479,7 +479,7 @@ export default function RequestDetailPage() {
             value={reviewNote}
             onChange={(e) => setReviewNote(e.target.value)}
             placeholder="e.g. Page 2 of tax return is cropped; please re-upload full PDF."
-            className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs text-white"
+            className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-xs text-[#202124]"
           />
         </div>
 
@@ -492,18 +492,18 @@ export default function RequestDetailPage() {
           return (
             <div
               key={item.id}
-              className="rounded-2xl border border-slate-800 bg-[#0f1624] p-5"
+              className="rounded-2xl border border-[#dadce0] bg-white p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-semibold text-white">
+                    <h2 className="text-sm font-semibold text-[#202124]">
                       {itemMeta ? itemMeta.label : item.id}
                     </h2>
                     <StatusPill status={item.status} />
                   </div>
                   {itemMeta?.instructions && (
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#5f6368]">
                       {itemMeta.instructions}
                     </p>
                   )}
@@ -513,7 +513,7 @@ export default function RequestDetailPage() {
                   <button
                     type="button"
                     onClick={() => handleReview(item.id, "APPROVED")}
-                    className="inline-flex items-center gap-1 rounded-lg bg-emerald-600/90 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#1a73e8] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1765cc] hover:shadow-md"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Approve
@@ -523,7 +523,7 @@ export default function RequestDetailPage() {
                     onClick={() =>
                       handleReview(item.id, "REVISION_REQUESTED")
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#f6aea9] bg-[#fce8e6] px-3 py-1.5 text-xs font-medium text-[#c5221f] hover:bg-[#fad2cf]"
                   >
                     <XCircle className="h-3.5 w-3.5" />
                     Request Revision
@@ -532,17 +532,17 @@ export default function RequestDetailPage() {
               </div>
 
               {subs.length > 0 && (
-                <div className="mt-4 space-y-2 border-t border-slate-800/80 pt-3">
+                <div className="mt-4 space-y-2 border-t border-[#dadce0] pt-3">
                   {subs.map((sub) => (
                     <div
                       key={sub.id}
-                      className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-xs"
+                      className="flex items-center justify-between rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-xs"
                     >
                       <div>
-                        <span className="font-mono text-slate-300">
+                        <span className="font-mono text-[#3c4043]">
                           {sub.id}
                         </span>
-                        <span className="ml-2 text-slate-500">
+                        <span className="ml-2 text-[#5f6368]">
                           ({(sub.encryptedBytes / 1024).toFixed(1)} KB
                           ciphertext)
                         </span>
@@ -550,7 +550,7 @@ export default function RequestDetailPage() {
                       <button
                         type="button"
                         onClick={() => handleDecryptAndDownload(sub)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1 text-xs font-medium text-emerald-300 hover:bg-slate-700"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#dadce0] bg-[#f1f3f4] px-3 py-1 text-xs font-medium text-[#1967d2] hover:bg-[#e8eaed]"
                       >
                         <Download className="h-3.5 w-3.5" />
                         Decrypt & Download

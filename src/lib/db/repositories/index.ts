@@ -24,3 +24,4 @@ export * from './receipts';
 export * from './reminders';
 export * from './audit';
 export * from './rate-limits';
+export * as billingRepo from './billing';

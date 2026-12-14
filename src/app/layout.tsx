@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 import { VaultProvider } from "@/lib/client/vault-context";
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "CipherIntake — Post-Quantum Zero-Knowledge Compliance Portal",
@@ -14,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#090d16] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <html lang="en" className={roboto.variable}>
+      <body className="min-h-screen bg-[#f8f9fa] text-[#202124] antialiased selection:bg-[#d2e3fc] selection:text-[#174ea6]">
         <VaultProvider>{children}</VaultProvider>
       </body>
     </html>

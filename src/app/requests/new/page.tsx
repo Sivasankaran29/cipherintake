@@ -221,22 +221,22 @@ function NewRequestForm() {
 
   if (portalUrl) {
     return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-emerald-500/30 bg-[#0f1624] p-8">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-[#d2e3fc] bg-white p-8">
         <div className="flex items-center gap-3">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+          <CheckCircle2 className="h-7 w-7 text-[#1967d2]" />
           <div>
-            <h1 className="text-xl font-bold text-white">
+            <h1 className="text-xl font-bold text-[#202124]">
               Zero-Knowledge Portal Link Ready
             </h1>
-            <p className="text-xs text-slate-400">
-              The <code className="text-emerald-300">#k=...</code> fragment key
+            <p className="text-xs text-[#5f6368]">
+              The <code className="text-[#1967d2]">#k=...</code> fragment key
               is never sent to CipherIntake servers.
             </p>
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-4">
-          <div className="text-[11px] font-medium text-slate-400">
+        <div className="mt-6 rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-4">
+          <div className="text-[11px] font-medium text-[#5f6368]">
             Shareable Client Capability URL
           </div>
           <div className="mt-1.5 flex items-center gap-2">
@@ -244,7 +244,7 @@ function NewRequestForm() {
               type="text"
               readOnly
               value={portalUrl}
-              className="w-full rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 font-mono text-xs text-emerald-300"
+              className="w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#1967d2]"
             />
             <button
               type="button"
@@ -252,7 +252,7 @@ function NewRequestForm() {
                 void navigator.clipboard.writeText(portalUrl);
                 setCopied(true);
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#1a73e8] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1765cc] hover:shadow-md"
             >
               <Copy className="h-3.5 w-3.5" />
               {copied ? "Copied" : "Copy"}
@@ -261,9 +261,9 @@ function NewRequestForm() {
         </div>
 
         {qrSvg && (
-          <div className="mt-6 flex flex-col items-center rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-            <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-slate-300">
-              <QrCode className="h-4 w-4 text-cyan-400" />
+          <div className="mt-6 flex flex-col items-center rounded-xl border border-[#dadce0] bg-white p-6">
+            <div className="mb-3 flex items-center gap-1.5 text-xs font-medium text-[#3c4043]">
+              <QrCode className="h-4 w-4 text-[#188038]" />
               Local-Only QR Code (Zero External Network Calls)
             </div>
             <div
@@ -278,24 +278,24 @@ function NewRequestForm() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-bold text-white">
+      <h1 className="text-2xl font-bold text-[#202124]">
         New Zero-Knowledge Document Request
       </h1>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-[#5f6368]">
         Client name, title, and item labels are encrypted in-browser with{" "}
-        <span className="text-slate-200">AES-256-GCM + ML-KEM-768</span>.
+        <span className="text-[#202124]">AES-256-GCM + ML-KEM-768</span>.
       </p>
 
       {vaultState !== "UNLOCKED" && (
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-[#feefc3] bg-[#fef7e0] px-4 py-3 text-xs text-[#8a4b00]">
           <span className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-amber-400" />
+            <Lock className="h-4 w-4 text-[#b06000]" />
             Unlock your PQC Vault to sign and encrypt this request.
           </span>
           <button
             type="button"
             onClick={() => setUnlockModalOpen(true)}
-            className="rounded-lg bg-amber-500 px-3 py-1 font-semibold text-slate-950"
+            className="rounded-lg bg-[#f9ab00] px-3 py-1 font-semibold text-[#202124]"
           >
             Unlock Vault
           </button>
@@ -304,11 +304,11 @@ function NewRequestForm() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-6 rounded-2xl border border-slate-800 bg-[#0f1624] p-6"
+        className="mt-6 space-y-6 rounded-2xl border border-[#dadce0] bg-white p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Request Title (Encrypted)
             </label>
             <input
@@ -317,11 +317,11 @@ function NewRequestForm() {
               value={requestTitle}
               onChange={(e) => setRequestTitle(e.target.value)}
               placeholder="2026 Tax Return Intake"
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white"
+              className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-sm text-[#202124]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Client Name (Encrypted)
             </label>
             <input
@@ -330,11 +330,11 @@ function NewRequestForm() {
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="Acme Holdings LLC"
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white"
+              className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-sm text-[#202124]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Client Reference / Matter ID (Encrypted)
             </label>
             <input
@@ -342,11 +342,11 @@ function NewRequestForm() {
               value={clientReference}
               onChange={(e) => setClientReference(e.target.value)}
               placeholder="MAT-2026-041"
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white"
+              className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-sm text-[#202124]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Link Expiry (Days)
             </label>
             <input
@@ -355,13 +355,13 @@ function NewRequestForm() {
               max={90}
               value={expiresInDays}
               onChange={(e) => setExpiresInDays(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white"
+              className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-sm text-[#202124]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-300">
+          <label className="block text-xs font-medium text-[#3c4043]">
             Custom Client Instructions (Encrypted)
           </label>
           <textarea
@@ -369,19 +369,19 @@ function NewRequestForm() {
             value={customMessage}
             onChange={(e) => setCustomMessage(e.target.value)}
             placeholder="Please upload clear PDFs or high-resolution scans."
-            className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white"
+            className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2 text-sm text-[#202124]"
           />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Reminder Cadence
             </label>
             <select
               value={reminderCadence}
               onChange={(e) => setReminderCadence(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+              className="mt-1 w-full rounded-xl border border-[#dadce0] bg-white px-3 py-2 text-xs text-[#202124]"
             >
               <option value="OFF">Off</option>
               <option value="GENTLE_3D">Gentle (Every 3 Days)</option>
@@ -391,12 +391,12 @@ function NewRequestForm() {
             </select>
           </div>
           <div>
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-300">
+            <label className="flex items-center gap-2 text-xs font-medium text-[#3c4043]">
               <input
                 type="checkbox"
                 checked={passcodeEnabled}
                 onChange={(e) => setPasscodeEnabled(e.target.checked)}
-                className="rounded border-slate-700 bg-slate-900"
+                className="rounded border-[#dadce0] bg-white"
               />
               Require Portal Passcode (Argon2id)
             </label>
@@ -408,15 +408,15 @@ function NewRequestForm() {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="6+ char passcode"
-                className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs text-white"
+                className="mt-2 w-full rounded-xl border border-[#dadce0] bg-white px-3 py-2 font-mono text-xs text-[#202124]"
               />
             )}
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-slate-800 pt-4">
+        <div className="space-y-3 border-t border-[#dadce0] pt-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-200">
+            <span className="text-xs font-semibold text-[#202124]">
               Checklist Items ({items.length})
             </span>
             <button
@@ -434,7 +434,7 @@ function NewRequestForm() {
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs text-[#1967d2] hover:underline"
             >
               <Plus className="h-3.5 w-3.5" /> Add Item
             </button>
@@ -443,7 +443,7 @@ function NewRequestForm() {
           {items.map((it, idx) => (
             <div
               key={it.itemId}
-              className="flex items-start gap-2 rounded-xl border border-slate-800 bg-slate-900/60 p-3"
+              className="flex items-start gap-2 rounded-xl border border-[#dadce0] bg-white p-3"
             >
               <div className="flex-1 space-y-2">
                 <input
@@ -456,7 +456,7 @@ function NewRequestForm() {
                     setItems(next);
                   }}
                   placeholder="Document label"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-[#dadce0] bg-[#f8f9fa] px-3 py-1.5 text-xs text-[#202124]"
                 />
                 <input
                   type="text"
@@ -467,14 +467,14 @@ function NewRequestForm() {
                     setItems(next);
                   }}
                   placeholder="Instructions"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white"
+                  className="w-full rounded-lg border border-[#dadce0] bg-[#f8f9fa] px-3 py-1.5 text-xs text-[#202124]"
                 />
               </div>
               {items.length > 1 && (
                 <button
                   type="button"
                   onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                  className="p-1.5 text-slate-400 hover:text-rose-400"
+                  className="p-1.5 text-[#5f6368] hover:text-[#d93025]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -484,7 +484,7 @@ function NewRequestForm() {
         </div>
 
         {error && (
-          <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+          <div className="rounded-lg border border-[#fad2cf] bg-[#fce8e6] px-3 py-2 text-xs text-[#c5221f]">
             {error}
           </div>
         )}
@@ -492,7 +492,7 @@ function NewRequestForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1a73e8] py-3 text-sm font-semibold text-white hover:bg-[#1765cc] hover:shadow-md disabled:opacity-50"
         >
           <ShieldCheck className="h-4 w-4" />
           {submitting
@@ -507,7 +507,7 @@ function NewRequestForm() {
 export default function NewRequestPage() {
   return (
     <FirmShell>
-      <Suspense fallback={<div className="text-xs text-slate-400">Loading...</div>}>
+      <Suspense fallback={<div className="text-xs text-[#5f6368]">Loading...</div>}>
         <NewRequestForm />
       </Suspense>
     </FirmShell>

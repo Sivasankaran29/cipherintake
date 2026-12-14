@@ -51,26 +51,26 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#090d16] px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-[#0f1624] p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-[#f8f9fa] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl border border-[#dadce0] bg-white p-8 shadow-2xl">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-white"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#202124]"
         >
-          <ShieldCheck className="h-5 w-5 text-emerald-400" />
+          <ShieldCheck className="h-5 w-5 text-[#1967d2]" />
           CipherIntake
         </Link>
-        <h1 className="mt-4 text-2xl font-bold text-white">
+        <h1 className="mt-4 text-2xl font-bold text-[#202124]">
           Create Firm Workspace
         </h1>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[#5f6368]">
           Step 1 of 2: Register your firm account. Next, you will generate your
           Post-Quantum Vault keys in-browser.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Firm / Organization Name
             </label>
             <input
@@ -80,11 +80,11 @@ export default function RegisterPage() {
               value={firmName}
               onChange={(e) => setFirmName(e.target.value)}
               placeholder="Acme Tax & Advisory LLP"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-[#80868b] focus:border-[#1a73e8] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Your Full Name
             </label>
             <input
@@ -94,11 +94,11 @@ export default function RegisterPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Jane Doe"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-[#80868b] focus:border-[#1a73e8] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Work Email
             </label>
             <input
@@ -107,11 +107,11 @@ export default function RegisterPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="jane@acmetax.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-[#80868b] focus:border-[#1a73e8] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#3c4043]">
               Account Login Password (min 10 chars)
             </label>
             <input
@@ -121,12 +121,12 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Distinct from your Vault Passphrase"
-              className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#dadce0] bg-white px-3.5 py-2.5 text-sm text-[#202124] placeholder-[#80868b] focus:border-[#1a73e8] focus:outline-none"
             />
           </div>
 
           {error && (
-            <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+            <div className="rounded-lg border border-[#fad2cf] bg-[#fce8e6] px-3 py-2 text-xs text-[#c5221f]">
               {error}
             </div>
           )}
@@ -134,15 +134,15 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#1a73e8] py-2.5 text-sm font-semibold text-white transition hover:bg-[#1765cc] hover:shadow-md disabled:opacity-50"
           >
             {loading ? "Creating Workspace..." : "Continue to PQC Vault Setup"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-400">
+        <p className="mt-6 text-center text-xs text-[#5f6368]">
           Already have a workspace?{" "}
-          <Link href="/auth/login" className="text-emerald-400 hover:underline">
+          <Link href="/auth/login" className="text-[#1967d2] hover:underline">
             Sign in
           </Link>
         </p>

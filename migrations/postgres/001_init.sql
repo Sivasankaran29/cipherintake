@@ -318,3 +318,26 @@ CREATE TABLE IF NOT EXISTS rate_limit_buckets (
   locked_until TIMESTAMPTZ NULL,
   updated_at TIMESTAMPTZ NOT NULL
 );
+
+-- Billing: plans, storage limits and manual UPI/GPay payment confirmations
+CREATE TABLE IF NOT EXISTS workspace_plans (
+  workspace_id TEXT PRIMARY KEY REFERENCES workspaces(id) ON DELETE CASCADE,
+  plan TEXT NOT NULL DEFAULT 'FREE' CHECK (plan IN ('FREE', 'PRO')),
+  expires_at TIMESTAMPTZ NULL,
+  updated_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS payment_requests (
+  id TEXT PRIMARY KEY,
+  workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,
+  plan TEXT NOT NULL CHECK (plan IN ('PRO')),
+  amount_inr INTEGER NOT NULL,
+  method TEXT NOT NULL DEFAULT 'UPI_GPAY',
+  payer_reference TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED')),
+  created_at TIMESTAMPTZ NOT NULL,
+  reviewed_at TIMESTAMPTZ NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_payment_requests_workspace ON payment_requests(workspace_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_payment_requests_status ON payment_requests(status);
