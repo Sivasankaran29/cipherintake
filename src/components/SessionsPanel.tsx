@@ -26,7 +26,10 @@ export function SessionsPanel() {
     const res = await fetch("/api/v1/auth/sessions", { credentials: "include", cache: "no-store" });
     if (res.ok) setSessions((await res.json()).sessions ?? []);
   }, []);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    const timer = setTimeout(() => { void load(); }, 0);
+    return () => clearTimeout(timer);
+  }, [load]);
 
   const revoke = async (id: string) => {
     await fetch(`/api/v1/auth/sessions/${id}`, { method: "DELETE", credentials: "include" });
